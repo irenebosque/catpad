@@ -39,7 +39,15 @@ Este en concreto es un **SPIN de DMQ Design**:
 | **Cerebro** | ATmega32U4 (32 KB de memoria, de los que el firmware usa el ~86%) |
 | **Firmware** | [QMK](https://qmk.fm), de código abierto |
 
-Y aunque viene configurado de una manera, **esto es solo un ejemplo**: todo (teclas, ruedas, pantalla, luces, el gato) está pensado para que lo cambies a tu gusto. Ver [Cambiarlo a tu gusto](#cambiarlo-a-tu-gusto).
+> [!TIP]
+> **Lo que viene configurado es solo un ejemplo.** Cada tecla y cada rueda puede hacer **lo que tú quieras**. Por ejemplo:
+>
+> - 🚀 **Hacer un `git push`** de un solo toque (o `git add`, `commit` y `push` del tirón).
+> - 🧰 **Abrir el programa que más usas**: VS Code, Spotify, Photoshop, la terminal, Discord…
+> - ✍️ **Escribir textos que repites mucho**: tu email, una firma, un comando largo.
+> - 🎙️ **Silenciar el micro** en las reuniones, cambiar de escena en OBS, *push-to-talk* en Discord…
+>
+> Teclas, ruedas, pantalla, luces e incluso el gato: todo está pensado para que lo cambies. Ver [Cambiarlo a tu gusto](#cambiarlo-a-tu-gusto) y [Virguerías](#virguerías-que-se-le-podrían-programar).
 
 ---
 
@@ -79,6 +87,8 @@ Te quedas en esa capa hasta que pulses otra rueda. La pantalla siempre dice dón
 ---
 
 ## La configuración actual, capa a capa
+
+Así viene de fábrica, como **punto de partida**: si alguna tecla no te sirve, cámbiala por lo que de verdad uses (ver [ejemplos](#ejemplos-de-cosas-que-puedes-configurar)).
 
 La rueda marcada en rosa es la de la capa en la que estás.
 
@@ -206,7 +216,7 @@ qmk setup                           # descarga qmk_firmware y los compiladores
 **Compilar este repo:**
 
 ```bash
-git clone https://github.com/<usuario>/catpad.git
+git clone https://github.com/irenebosque/catpad.git
 cd catpad
 qmk config user.overlay_dir="$(pwd)"    # le dice a QMK dónde está tu keymap
 qmk compile -kb dmqdesign/spin -km catpad
@@ -253,6 +263,24 @@ Para dibujar a mano en un editor de píxeles y pasarlo a QMK también va muy bie
 ---
 
 ## Virguerías que se le podrían programar
+
+### Ejemplos de cosas que puedes configurar
+
+Las posibilidades son prácticamente infinitas; estas son solo unas ideas para empezar, y casi todas se hacen **desde VIA (pestaña *Macros*), sin compilar nada**:
+
+| Idea | Cómo se hace |
+|---|---|
+| 🚀 **`git push` con una tecla** | Una macro que escribe `git push` + `Enter` en la terminal. O la versión completa: `git add -A && git commit -m "wip" && git push` |
+| 🧰 **Abrir un programa que usas a menudo** | En Windows: macro `Win + R` → nombre del programa (`code`, `spotify`, `cmd`…) → `Enter`. En Mac: `Cmd + Espacio` → nombre → `Enter` |
+| 🌐 **Abrir tus webs favoritas** | Igual que las teclas de YouTube, GitHub y Gmail, pero con las tuyas |
+| ✍️ **Escribir textos repetidos** | Tu email, tu dirección, una firma, un saludo, un comando largo |
+| ⌨️ **Atajos de tus programas** | Guardar, deshacer, exportar en Photoshop, comentar código en VS Code, cortar clip en el editor de vídeo… |
+| 🎙️ **Reuniones y streaming** | Silenciar micro / cámara en Teams, Zoom o Meet, cambiar de escena en OBS, *push-to-talk* en Discord |
+| 🎛️ **Ruedas a medida** | Zoom, scroll horizontal, deshacer/rehacer girando, mover la línea de tiempo en un editor de vídeo… |
+
+Y si VIA se te queda corto, con el código de QMK se puede llegar mucho más lejos:
+
+### Más allá: lo que permite QMK
 
 Cosas que QMK permite y que este pad podría hacer, de más fácil a más loca:
 
