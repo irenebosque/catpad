@@ -1,0 +1,5 @@
+# lo que genera "qmk compile" en esta carpeta
+*.hex
+!firmware/catpad.hex
+.build/
+.DS_Store

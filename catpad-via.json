@@ -1,0 +1,25 @@
+{
+    "name": "SPIN (catpad)",
+    "vendorId": "0xA455",
+    "productId": "0x0001",
+    "matrix": { "rows": 3, "cols": 5 },
+    "keycodes": ["qmk_lighting"],
+    "menus": ["qmk_rgblight"],
+    "customKeycodes": [
+        { "name": "YouTube",       "title": "Abre YouTube (Win+R + URL, teclado ES)", "shortName": "YouTube" },
+        { "name": "GitHub",        "title": "Abre GitHub (Win+R + URL, teclado ES)",  "shortName": "GitHub" },
+        { "name": "Gmail",         "title": "Abre Gmail (Win+R + URL, teclado ES)",   "shortName": "Gmail" },
+        { "name": "Ventana sig.",  "title": "Alt+Tab manteniendo Alt (para ruedas)",  "shortName": "Win>" },
+        { "name": "Ventana ant.",  "title": "Alt+Shift+Tab manteniendo Alt",          "shortName": "<Win" },
+        { "name": "Luz: un color", "title": "Las tres luces del mismo color",         "shortName": "Luz 1" },
+        { "name": "Luz: arcoiris", "title": "Cada luz de un color (arcoiris)",        "shortName": "Luz RGB" }
+    ],
+    "layouts": {
+        "keymap": [
+            ["0,0", "1,0", "2,0", { "x": 0.5 }, "2,4", "0\n\n\n\n\n\n\n\n\ne"],
+            ["0,1", "1,1", "2,1", { "x": 0.5 }, "1,4", "1\n\n\n\n\n\n\n\n\ne"],
+            ["0,2", "1,2", "2,2"],
+            ["0,3", "1,3", "2,3", { "x": 0.5 }, "0,4", "2\n\n\n\n\n\n\n\n\ne"]
+        ]
+    }
+}
